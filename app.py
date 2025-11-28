@@ -7,6 +7,13 @@ import threading
 import requests
 import time
 
+load_dotenv()
+
+CONFIG = {
+    'DB_PASSWORD': os.getenv('DB_PASSWORD'),
+    'THIS_NODE': os.getenv('THIS_NODE')
+}
+
 LOAN_STATUSES = {
     'A': 'Loan finished, no problems',
     'B': 'Loan finished, have pending payments',
@@ -23,10 +30,8 @@ NODE_URLS = {
 app = Flask(__name__)
 
 def get_engine():
-    load_dotenv()
-
     username = 'root'
-    password = os.getenv('DB_PASSWORD')
+    password = CONFIG['DB_PASSWORD']
     host = 'localhost'
     port = '3306'
 
@@ -58,7 +63,7 @@ def get_pair_node_details(duration: int):
 
     # then figure out which one is this node's "pair" node
     load_dotenv()
-    this_node = int(os.getenv('THIS_NODE') or nodes[0])
+    this_node = int(CONFIG['THIS_NODE'] or nodes[0])
     pair_node = nodes[0] if this_node != nodes[0] else nodes[1]
 
     return {
@@ -261,20 +266,6 @@ def ping(from_node):
 
         result = session.execute(sql, {'id_list': tuple(loan_ids)})
 
-    for row in result:
-        requests.post(
-            NODE_URLS[from_node] + '/replicate',
-            data={
-                'id': row[0],
-                'amount': row[1],
-                'payments': row[2],
-                'status_code': row[3],
-                'status_desc': row[4],
-                'level': 1
-            },
-            timeout=15
-        )
-
     # delete replicated from missing updates
     with session.begin():
         sql = text("""
@@ -285,23 +276,57 @@ def ping(from_node):
 
         session.execute(sql, {'id_list': tuple(missing_ids)})
 
-    return make_response('', 200)
+    missed_updates = []
+    for row in result:
+        missed_updates.append({
+            'id': row[0],
+            'amount': row[1],
+            'payments': row[2],
+            'status_code': row[3],
+            'status_desc': row[4]
+        })
+
+    return missed_updates
 
 def ping_others(node: int, this_node: int):
     print(f"Pinging node #{node} from node #{this_node}")
 
     try:
         res = requests.get(f"{NODE_URLS[node]}/ping/{this_node}")
+        missed_updates = res.json()
+
+        engine = get_engine()
+        session = Session(bind=engine)
+
+
+        with session.begin():
+            for update in missed_updates:
+                sql = text("""
+                    UPDATE loans
+                    SET amount = :amount, payments = :payments, status_code = :status_code, status_desc = :status_desc
+                    WHERE id = :id
+                """)
+
+                session.execute(
+                    sql,
+                    {
+                        "amount": update['amount'],
+                        "payments": update['payments'],
+                        "status_code": update['status_code'],
+                        "status_desc": update['status_desc'],
+                        "id": update['id']
+                    }
+                )
+
         res.raise_for_status()
+        print(f"Done for node #{node}")
     except:
         print(f"Failed to ping #{node}")
 
 
 for node in [0, 1, 2]:
-    load_dotenv()
-    this_node = int(os.getenv('THIS_NODE') or 1)
+    this_node = int(CONFIG['THIS_NODE'] or 1)
 
     # ping others, not this node
     if node != this_node:
-        time.sleep(0.5)
-        threading.Thread(target=ping_others, args=(node, this_node)).start()
+        ping_others(node, this_node)
