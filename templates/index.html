@@ -1,0 +1,76 @@
+<!doctype html>
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/index.css') }}">
+</head>
+
+<body>
+    <h1>/ Homepage</h1>
+    <form action="/" method="get">
+        <select class="dropdown" name="level">
+            <option value="1" {{ "selected='selected'" if isolation_level==1 else "" }}>
+                READ UNCOMMITTED
+            </option>
+            <option value="2" {{ "selected='selected'" if isolation_level==2 else "" }}>
+                READ COMMITTED
+            </option>
+            <option value="3" {{ "selected='selected'" if isolation_level==3 else "" }}>
+                REPEATABLE READ
+            </option>
+            <option value="4" {{ "selected='selected'" if isolation_level==4 else "" }}>
+                SERIALIZABLE
+            </option>
+        </select>
+        <input class="confirm-btn" type="submit" value="Confirm Isolation Level">
+    </form>
+    <div class="grid">
+        <div class="header">ID</div>
+        <div class="header">Loan Amount</div>
+        <div class="header">Loan Duration</div>
+        <div class="header">Payment</div>
+        <div class="header">Status</div>
+        <div class="header">Date issued</div>
+        <div class="header">Account ID</div>
+        <div class="header">Account District</div>
+        <div class="header">Account Region</div>
+
+        {% for row in rows %}
+        <a href="/show/{{ row[0] }}" class="grid-row">
+            <div class="data">
+                {{ row[0] }}
+            </div>
+            <div class="data">
+                {{ row[2] }}
+            </div>
+            <div class="data">
+                {{ row[3] }}
+            </div>
+            <div class="data">
+                {{ row[4] }}
+            </div>
+            <div class="data">
+                {{ row[5] }}: {{ row[6] }}
+            </div>
+            <div class="data">
+                {{ row[7].strftime('%Y-%m-%d') }}
+            </div>
+            <div class="data">
+                {{ row[1] }}
+            </div>
+            <div class="data">
+                {{ row[8] }}
+            </div>
+            <div class="data">
+                {{ row[9] }}
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+    <form class="navigation" action="/" method="get">
+        <input type="hidden" name="level" value="{{ isolation_level }}">
+        <button type="submit" name="page" value="{{ page + 1}}">Next Page</button>
+        {% if page != 1 %}
+        <button type="submit" name="page" value="{{ page - 1}}">Previous Page</button>
+        {% endif %}
+    </form>
+</body>

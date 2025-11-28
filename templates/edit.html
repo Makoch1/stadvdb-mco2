@@ -1,0 +1,54 @@
+<!doctype html>
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/edit.css') }}">
+</head>
+
+<body>
+    <h1>Edit / Loans / {{ row[0] }}</h1>
+    <form class="main" action="/edit/{{row[0]}}" method="post">
+        <div class="headers">
+            <p class="header">Loan Amount</p>
+            <p class="header">Loan Duration</p>
+            <p class="header">Payments</p>
+            <p class="header">Loan Status</p>
+            <p class="header">Date issued</p>
+            <p class="header">Account number</p>
+            <p class="header">Account District</p>
+            <p class="header">Account Region</p>
+        </div>
+        <div class="datas">
+            <input class="data" name="amount" type="number" step="1" value="{{ row[2] }}">
+            <p class="data">{{ row[3] }}</p>
+            <input class="data" name="duration" type="hidden" value="{{ row[3] }}">
+            <input class="data" name="payments" type="number" step="0.01" value="{{ row[4] }}">
+            <select class="data" name="status_code">
+                <option value="A" {{ "selected='selected'" if row[5]=='A' else "" }}>
+                    A: {{ loan_statuses['A'] }}
+                </option>
+                <option value=" B" {{ "selected='selected'" if row[5]=='B' else "" }}>
+                    B: {{ loan_statuses['B'] }}
+                </option>
+                <option value="C" {{ "selected='selected'" if row[5]=='C' else "" }}>
+                    C: {{ loan_statuses['C'] }}
+                </option>
+                <option value="D" {{ "selected='selected'" if row[5]=='D' else "" }}>
+                    D: {{ loan_statuses['D'] }}
+                </option>
+            </select>
+            <p class="data">{{ row[7] }}</p>
+            <p class="data">{{ row[8] }}</p>
+            <p class="data">{{ row[1] }}</p>
+            <p class="data">{{ row[9] }}</p>
+        </div>
+        <div class="bottom-btns">
+            <select class="level-dropdown" name="level">
+                <option value="1" selected="selected">READ UNCOMMITTED</option>
+                <option value="2">READ COMMITTED</option>
+                <option value="3">REPEATABLE READ</option>
+                <option value="4">SERIALIZABLE</option>
+            </select>
+            <input class="submit-btn" type="submit" value="Save edit(s)">
+        </div>
+    </form>
+</body>

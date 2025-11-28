@@ -1,0 +1,51 @@
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: Geneva, Tahoma, sans-serif;
+    padding: 1.5rem;
+    width: 95dvw;
+}
+
+.main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    width: fit-content;
+}
+
+.headers {
+    color: white;
+    width: 33%;
+
+    .header {
+        background: darkslateblue;
+        margin: 0.1rem;
+        padding: 0.8rem 1rem;
+    }
+}
+
+.datas {
+    width: 66.3%;
+
+    .data {
+        background: lightgrey;
+        margin: 0.1rem;
+        padding: 0.8rem 1.2rem;
+    }
+}
+
+.edit-btn {
+    background: darkslateblue;
+    color: white;
+    flex-basis: 100%;
+    margin-top: 0.3rem;
+    padding: 1rem 1rem;
+    text-decoration: none;
+    text-align: center;
+
+    &:hover {
+        background: lightgrey;
+        color: black;
+        transition: ease 200ms;
+    }
+}

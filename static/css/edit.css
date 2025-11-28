@@ -1,0 +1,76 @@
+body {
+    display: flex;
+    flex-direction: column;
+    font-family: Geneva, Tahoma, sans-serif;
+    padding: 1.5rem;
+    width: 95dvw;
+}
+
+.main {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.2rem;
+    width: fit-content;
+}
+
+.headers {
+    color: white;
+    width: 33%;
+
+    .header {
+        background: darkslateblue;
+        margin: 0.1rem;
+        padding: 0.8rem 1rem;
+    }
+}
+
+.datas {
+    display: flex;
+    flex-direction: column;
+    width: 66.3%;
+
+    .data {
+        background: lightgrey;
+        border: 0;
+        margin: 0.1rem;
+        padding: 0.8rem 1.2rem;
+    }
+
+    input.data {
+        background: white;
+        box-shadow: 0 0 0 3px gray inset;
+    }
+
+    select.data {
+        background: white;
+        box-shadow: 0 0 0 3px gray inset;
+    }
+}
+
+.bottom-btns {
+    flex-basis: 100%;
+}
+
+.level-dropdown,
+.submit-btn {
+    background: darkslateblue;
+    color: white;
+    font-weight: bold;
+    padding: 1rem 3rem;
+
+    &:hover {
+        background: lightgrey;
+        border: 0;
+        color: black;
+        cursor: pointer;
+        transition: 200ms;
+    }
+}
+
+.level-dropdown {
+    width: 33%;
+}
+
+.submit-btn {
+    width: 66%;
+}

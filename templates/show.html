@@ -1,0 +1,34 @@
+<!doctype html>
+
+<head>
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/show.css') }}">
+</head>
+
+<body>
+    <h1>/ Loans / {{ row[0] }}</h1>
+    <div class="main">
+        <div class="headers">
+            <p class="header">Loan Amount</p>
+            <p class="header">Loan Duration</p>
+            <p class="header">Payments</p>
+            <p class="header">Loan Status</p>
+            <p class="header">Date issued</p>
+            <p class="header">Account number</p>
+            <p class="header">Account District</p>
+            <p class="header">Account Region</p>
+        </div>
+        <div class="datas">
+            <p class="data">{{ row[2] }}</p>
+            <p class="data">{{ row[3] }}</p>
+            <p class="data">{{ row[4] }}</p>
+            <p class="data">{{ row[5] }}: {{ row[6] }}</p>
+            <p class="data">{{ row[7] }}</p>
+            <p class="data">{{ row[1] }}</p>
+            <p class="data">{{ row[8] }}</p>
+            <p class="data">{{ row[9] }}</p>
+        </div>
+        <a class="edit-btn" href="/edit/{{ row[0] }}">
+            Edit this loan
+        </a>
+    </div>
+</body>
